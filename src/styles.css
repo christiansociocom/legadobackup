@@ -1,0 +1,184 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-serif: "Cormorant Garamond", "Canela", Georgia, serif;
+  --font-sans: "Inter", "Neue Haas Grotesk", system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ivory: var(--ivory);
+  --color-sand: var(--sand);
+  --color-olive: var(--olive);
+  --color-olive-deep: var(--olive-deep);
+  --color-bronze: var(--bronze);
+  --color-bronze-soft: var(--bronze-soft);
+  --color-champagne: var(--champagne);
+  --color-charcoal: var(--charcoal);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  --ivory: oklch(0.984 0.005 85);
+  --sand: oklch(0.92 0.012 80);
+  --champagne: oklch(0.94 0.018 75);
+  --olive: oklch(0.36 0.025 120);
+  --olive-deep: oklch(0.28 0.022 120);
+  --bronze: oklch(0.58 0.06 75);
+  --bronze-soft: oklch(0.72 0.05 75);
+  --charcoal: oklch(0.18 0.005 60);
+
+  --background: var(--ivory);
+  --foreground: var(--charcoal);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--charcoal);
+  --popover: var(--ivory);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--olive);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--sand);
+  --secondary-foreground: var(--charcoal);
+  --muted: var(--sand);
+  --muted-foreground: oklch(0.45 0.012 80);
+  --accent: var(--bronze);
+  --accent-foreground: var(--ivory);
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: var(--ivory);
+  --border: oklch(0.18 0.005 60 / 0.08);
+  --input: oklch(0.18 0.005 60 / 0.12);
+  --ring: var(--bronze);
+
+  --shadow-editorial: 0 30px 60px -20px oklch(0.18 0.005 60 / 0.18);
+  --gradient-veil: linear-gradient(
+    180deg,
+    oklch(0.18 0.005 60 / 0) 0%,
+    oklch(0.18 0.005 60 / 0.65) 100%
+  );
+}
+
+.dark {
+  --background: var(--charcoal);
+  --foreground: var(--ivory);
+  --card: oklch(0.22 0.005 60);
+  --card-foreground: var(--ivory);
+  --popover: oklch(0.22 0.005 60);
+  --popover-foreground: var(--ivory);
+  --primary: var(--bronze);
+  --primary-foreground: var(--charcoal);
+  --secondary: oklch(0.28 0.022 120);
+  --secondary-foreground: var(--ivory);
+  --muted: oklch(0.25 0.005 60);
+  --muted-foreground: oklch(0.7 0.012 80);
+  --accent: var(--bronze);
+  --accent-foreground: var(--charcoal);
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.15);
+  --ring: var(--bronze);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+
+  html {
+    scroll-behavior: auto;
+    cursor: none;
+  }
+
+  @media (max-width: 768px) {
+    html { cursor: auto; }
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: oklch(0.58 0.06 75 / 0.2);
+  }
+
+  /* Hide Google Translate toolbar */
+  .goog-te-banner-frame,
+  #goog-gt-tt,
+  .goog-te-balloon-frame,
+  .goog-logo-link,
+  .goog-te-gadget span {
+    display: none !important;
+  }
+
+  body {
+    top: 0 !important;
+  }
+}
+
+@layer utilities {
+  .font-serif { font-family: var(--font-serif); }
+  .font-sans  { font-family: var(--font-sans); }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .veil-bottom { background-image: var(--gradient-veil); }
+  .shadow-editorial { box-shadow: var(--shadow-editorial); }
+
+  .reveal-up {
+    animation: reveal-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gentle-zoom {
+  from { transform: scale(1.08); }
+  to   { transform: scale(1.02); }
+}
+
+@keyframes pulse {
+  from { transform: scale(0.95); opacity: 0.3; }
+  to   { transform: scale(1.05); opacity: 0.6; }
+}
